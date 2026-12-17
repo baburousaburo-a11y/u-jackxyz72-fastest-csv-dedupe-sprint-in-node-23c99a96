@@ -2,15 +2,16 @@
 // This bounty is judged on one text: the main.mjs program below, which
 // deduplicates a CSV from /input/<id>.in to /output/<id>.out. The same
 // program is kept beside this file as main.mjs; here it is written to
-// /output/entry.txt for the judge. Outside the grader's container,
-// MAKEFUN_OUTPUT_DIR stands in for /output:
+// /output/entry.txt for the judge (String.raw keeps its '\n' escapes
+// literal). Outside the grader's container, MAKEFUN_OUTPUT_DIR
+// stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const program = String.raw`// main.mjs — CSV dedupe, one linear pass: read once, split once,
-// one Set lookup per row, write once. Whole-line compare, no parsing.
+// one Set lookup per row, write once. Whole-line compare; no CSV parsing.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 for (const name of readdirSync('/input')) {

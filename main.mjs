@@ -1,5 +1,5 @@
 // main.mjs — CSV dedupe, one linear pass: read once, split once,
-// one Set lookup per row, write once. Whole-line compare, no parsing.
+// one Set lookup per row, write once. Whole-line compare; no CSV parsing.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 for (const name of readdirSync('/input')) {
